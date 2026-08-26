@@ -2,12 +2,14 @@ name: Supabase Keep Alive
 
 on:
   schedule:
+    # Jalankan setiap 3 hari sekali pada jam 00:00 UTC
     - cron: '0 0 */3 * *'
-  workflow_dispatch:
+  workflow_dispatch: # Mengizinkan eksekusi manual via GitHub tab Actions
 
 jobs:
   ping:
     runs-on: ubuntu-latest
+
     steps:
       - name: Send Keep-Alive Ping to Supabase
         run: |
